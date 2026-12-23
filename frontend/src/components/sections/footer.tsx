@@ -49,12 +49,10 @@ function Footer() {
           Back to top
         </button>
 
-        {/* Copyright & Credit */}
-        <div className="text-center text-xs text-zinc-400 dark:text-zinc-500 space-y-1 pt-4 border-t border-zinc-200/50 dark:border-zinc-800/50 w-full">
+        <div className="text-center text-xs text-zinc-400 dark:text-zinc-500 pt-4 border-t border-zinc-200/50 dark:border-zinc-800/50 w-full">
           <p>
             &copy; {currentYear} {PERSONAL_INFO.name}. All rights reserved.
           </p>
-          <p>Crafted with React, TypeScript &amp; Tailwind CSS</p>
         </div>
       </div>
     </footer>
