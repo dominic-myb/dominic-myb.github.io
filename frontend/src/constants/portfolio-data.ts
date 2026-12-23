@@ -88,16 +88,21 @@ export const SECTION_IDS = {
 export type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS];
 
 export interface NavItem {
+  id: SectionId;
   label: string;
   href: `#${SectionId}`;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "About", href: `#${SECTION_IDS.about}` },
-  { label: "Projects", href: `#${SECTION_IDS.projects}` },
-  { label: "Skills", href: `#${SECTION_IDS.skills}` },
-  { label: "Certificates", href: `#${SECTION_IDS.certificates}` },
-  { label: "Contact", href: `#${SECTION_IDS.contact}` },
+  { id: SECTION_IDS.about, label: "About", href: `#${SECTION_IDS.about}` },
+  { id: SECTION_IDS.projects, label: "Projects", href: `#${SECTION_IDS.projects}` },
+  { id: SECTION_IDS.skills, label: "Skills", href: `#${SECTION_IDS.skills}` },
+  {
+    id: SECTION_IDS.certificates,
+    label: "Certificates",
+    href: `#${SECTION_IDS.certificates}`,
+  },
+  { id: SECTION_IDS.contact, label: "Contact", href: `#${SECTION_IDS.contact}` },
 ];
 
 export const PERSONAL_INFO = {
