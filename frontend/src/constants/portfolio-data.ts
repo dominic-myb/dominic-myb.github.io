@@ -1,4 +1,6 @@
 import type { IconType } from 'react-icons';
+import { FaLinkedinIn } from 'react-icons/fa6';
+import { HiOutlineEnvelope } from 'react-icons/hi2';
 import {
   SiBootstrap,
   SiCodingame,
@@ -13,6 +15,7 @@ import {
   SiHtml5,
   SiJavascript,
   SiJquery,
+  SiLeetcode,
   SiMongodb,
   SiMysql,
   SiNextdotjs,
@@ -310,3 +313,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const PROFILE_SOCIAL_LINKS: SocialLink[] = SOCIAL_LINKS.filter(
   (link) => link.icon !== "email",
 );
+
+export const SOCIAL_ICONS: Record<SocialLink['icon'], IconType> = {
+  github: SiGithub,
+  linkedin: FaLinkedinIn,
+  leetcode: SiLeetcode,
+  email: HiOutlineEnvelope,
+};

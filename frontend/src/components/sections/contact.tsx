@@ -1,23 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import type { IconType } from 'react-icons';
-import { FaLinkedinIn } from 'react-icons/fa6';
-import { HiOutlineArrowTopRightOnSquare, HiOutlineCheck, HiOutlineEnvelope } from 'react-icons/hi2';
-import { SiGithub, SiLeetcode } from 'react-icons/si';
+import { HiOutlineCheck, HiOutlineEnvelope } from 'react-icons/hi2';
 import { SectionHeading } from '@/components/ui/section-heading';
 import {
   PERSONAL_INFO,
   PROFILE_SOCIAL_LINKS,
   SECTION_IDS,
-  type SocialLink,
+  SOCIAL_ICONS,
 } from '@/constants/portfolio-data';
 import { cn } from '@/lib/utils/cn';
-
-const SOCIAL_ICONS: Record<SocialLink['icon'], IconType> = {
-  github: SiGithub,
-  linkedin: FaLinkedinIn,
-  leetcode: SiLeetcode,
-  email: HiOutlineEnvelope,
-};
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -112,7 +102,7 @@ export function Contact() {
             Or find me on
           </p>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="w-full max-w-md grid grid-cols-3 gap-2 sm:gap-3">
             {PROFILE_SOCIAL_LINKS.map((item) => {
               const Icon = SOCIAL_ICONS[item.icon];
               return (
@@ -121,16 +111,15 @@ export function Contact() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 max-sm:size-12 sm:px-4 sm:py-2.5 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+                  className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 px-2 sm:px-4 py-2.5 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 text-xs sm:text-sm font-medium whitespace-nowrap text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-white dark:hover:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
                   aria-label={item.label}
                   title={item.name}
                 >
-                  <Icon className="w-5 h-5 sm:hidden" aria-hidden="true" />
-                  <span className="hidden sm:inline">{item.name}</span>
-                  <HiOutlineArrowTopRightOnSquare
-                    className="hidden sm:block w-3.5 h-3.5 opacity-60"
+                  <Icon
+                    className="w-4 h-4 shrink-0 opacity-75 group-hover:opacity-100 transition-opacity"
                     aria-hidden="true"
                   />
+                  <span className="hidden min-[360px]:inline">{item.name}</span>
                 </a>
               );
             })}

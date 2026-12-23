@@ -1,6 +1,11 @@
-import { HiOutlineArrowTopRightOnSquare } from 'react-icons/hi2';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { PERSONAL_INFO, PROFILE_SOCIAL_LINKS, SECTION_IDS, TIMELINE } from '@/constants/portfolio-data';
+import {
+  PERSONAL_INFO,
+  PROFILE_SOCIAL_LINKS,
+  SECTION_IDS,
+  SOCIAL_ICONS,
+  TIMELINE,
+} from '@/constants/portfolio-data';
 
 export function About() {
   return (
@@ -56,24 +61,28 @@ export function About() {
             </p>
 
             {/* Quick Links & Actions */}
-            <div className="pt-2 w-full flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                {PROFILE_SOCIAL_LINKS.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
-                    aria-label={link.label}
-                  >
-                    <span className="tracking-wide">{link.name}</span>
-                    <HiOutlineArrowTopRightOnSquare
-                      className="w-3 h-3 opacity-60"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ))}
+            <div className="pt-4 w-full flex flex-col gap-3 border-t border-zinc-200/60 dark:border-zinc-800/60">
+              <div className="grid grid-cols-3 gap-2">
+                {PROFILE_SOCIAL_LINKS.map((link) => {
+                  const Icon = SOCIAL_ICONS[link.icon];
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center justify-center gap-1.5 min-w-0 px-1.5 sm:px-3 py-2 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-xl text-xs font-medium whitespace-nowrap bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/60 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/80 dark:hover:bg-zinc-700/80 hover:border-zinc-300 dark:hover:border-zinc-600 transition-all active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+                      aria-label={link.label}
+                      title={link.name}
+                    >
+                      <Icon
+                        className="w-3.5 h-3.5 shrink-0 opacity-75 group-hover:opacity-100 transition-opacity"
+                        aria-hidden="true"
+                      />
+                      <span className="hidden min-[360px]:inline">{link.name}</span>
+                    </a>
+                  );
+                })}
               </div>
 
               <a
