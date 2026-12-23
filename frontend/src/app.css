@@ -106,3 +106,10 @@
 .audiowide {
   font-family: Audiowide;
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-custom-cursor,
+  .hero-custom-cursor * {
+    cursor: none !important;
+  }
+}
