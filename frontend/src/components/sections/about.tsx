@@ -19,14 +19,20 @@ export function About() {
         <div className="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-5">
             <div className="relative">
-              <img
-                src={PERSONAL_INFO.avatarUrl}
-                alt={`Portrait of ${PERSONAL_INFO.name}`}
-                className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover ring-2 ring-[#D64933]/20 shadow-md"
-                loading="eager"
-              />
+              <div className="relative p-0.5 rounded-2xl overflow-hidden bg-[#D64933]/20 shadow-md">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden motion-safe:block absolute -inset-1/2 bg-border-orbit motion-safe:animate-border-spin"
+                />
+                <img
+                  src={PERSONAL_INFO.avatarUrl}
+                  alt={`Portrait of ${PERSONAL_INFO.name}`}
+                  className="relative block w-28 h-28 sm:w-32 sm:h-32 rounded-[14px] object-cover bg-zinc-100 dark:bg-zinc-800"
+                  loading="eager"
+                />
+              </div>
               <span
-                className="absolute -bottom-2 -right-2 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-white dark:border-zinc-900"
+                className="absolute -bottom-2 -right-2 z-10 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-white dark:border-zinc-900"
                 title="Active Developer"
               >
                 IT Grad

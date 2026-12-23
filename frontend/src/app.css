@@ -12,6 +12,7 @@
   --color-neutral-light: hsla(71, 13%, 83%, 1); /* Dust Grey */
 
   --animate-wave: wave 2.5s ease-in-out infinite;
+  --animate-border-spin: border-spin 7s linear infinite;
 
   @keyframes wave {
     0% {
@@ -37,6 +38,22 @@
       transform: rotate(0deg);
     }
   }
+
+  @keyframes border-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@utility bg-border-orbit {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 250deg,
+    rgb(214 73 51 / 0.35) 300deg,
+    #d64933 345deg,
+    transparent 360deg
+  );
 }
 
 @font-face {
