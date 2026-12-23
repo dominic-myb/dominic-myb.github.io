@@ -1,12 +1,12 @@
 import { HiOutlineArrowDown, HiOutlineArrowDownTray } from 'react-icons/hi2';
 import BlurText from '@/components/ui/blurtext';
 import { Button } from '@/components/ui/button';
-import { PERSONAL_INFO } from '@/constants/portfolio-data';
+import { PERSONAL_INFO, SECTION_IDS } from '@/constants/portfolio-data';
 
 function Hero() {
   return (
     <section
-      id="hero"
+      id={SECTION_IDS.hero}
       className="scroll-mt-20 sm:scroll-mt-24 relative min-h-screen w-full flex flex-col justify-center items-center text-center px-4 pt-20 pb-12 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] bg-size-[16px_16px]"
     >
       <div className="max-w-3xl w-full flex flex-col items-center gap-5 sm:gap-6">
@@ -50,30 +50,18 @@ function Hero() {
             size="md"
             onClick={() => {
               document
-                .querySelector("#projects")
+                .querySelector(`#${SECTION_IDS.projects}`)
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
             View Projects
           </Button>
 
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={() => {
-              document
-                .querySelector("#about")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            About & Education
-          </Button>
-
           <a
-            href={PERSONAL_INFO.cvUrl}
-            download="Dominic-Esguerra-CV.pdf"
+            href={PERSONAL_INFO.resumeUrl}
+            download={PERSONAL_INFO.resumeFileName}
             className="inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 cursor-pointer active:scale-95 bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 px-5 py-2.5 text-sm rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
-            aria-label="Download Dominic's CV (PDF)"
+            aria-label={`Download ${PERSONAL_INFO.firstName}'s Resumé (PDF)`}
           >
             <HiOutlineArrowDownTray className="w-4 h-4" aria-hidden="true" />
             Resumé

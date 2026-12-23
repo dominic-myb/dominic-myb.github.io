@@ -1,11 +1,11 @@
 import { HiOutlineArrowTopRightOnSquare } from 'react-icons/hi2';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { PERSONAL_INFO, TIMELINE, SOCIAL_LINKS } from '@/constants/portfolio-data';
+import { PERSONAL_INFO, PROFILE_SOCIAL_LINKS, SECTION_IDS, TIMELINE } from '@/constants/portfolio-data';
 
 export function About() {
   return (
     <section
-      id="about"
+      id={SECTION_IDS.about}
       className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
       <SectionHeading
@@ -35,7 +35,7 @@ export function About() {
 
             <div>
               <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center justify-center sm:justify-start gap-1.5">
-                <span>Hi, I'm Dominic</span>
+                <span>Hi, I'm {PERSONAL_INFO.firstName}</span>
                 <span className="relative -top-1 inline-block shrink-0 leading-none origin-[70%_70%] motion-safe:animate-wave">
                   👋
                 </span>
@@ -52,7 +52,7 @@ export function About() {
             {/* Quick Links & Actions */}
             <div className="pt-2 w-full flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                {SOCIAL_LINKS.filter((s) => s.icon !== "email").map((link) => (
+                {PROFILE_SOCIAL_LINKS.map((link) => (
                   <a
                     key={link.name}
                     href={link.url}
@@ -71,11 +71,11 @@ export function About() {
               </div>
 
               <a
-                href={PERSONAL_INFO.cvUrl}
-                download="Dominic-Esguerra-CV.pdf"
+                href={PERSONAL_INFO.resumeUrl}
+                download={PERSONAL_INFO.resumeFileName}
                 className="w-full text-center py-2 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 transition-colors active:scale-98 shadow-sm"
               >
-                Download Full Curriculum Vitae (PDF)
+                Download Resumé (PDF)
               </a>
             </div>
           </div>

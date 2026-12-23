@@ -1,10 +1,10 @@
 import { SectionHeading } from '@/components/ui/section-heading';
-import { SKILL_CATEGORIES } from '@/constants/portfolio-data';
+import { SECTION_IDS, SKILL_CATEGORIES } from '@/constants/portfolio-data';
 
 export function Skills() {
   return (
     <section
-      id="skills"
+      id={SECTION_IDS.skills}
       className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
       <SectionHeading

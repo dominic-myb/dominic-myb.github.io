@@ -1,11 +1,11 @@
 import { HiOutlineArrowTopRightOnSquare } from 'react-icons/hi2';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { CERTIFICATES } from '@/constants/portfolio-data';
+import { CERTIFICATES, SECTION_IDS } from '@/constants/portfolio-data';
 
 function Certificate() {
   return (
     <section
-      id="certificates"
+      id={SECTION_IDS.certificates}
       className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
       <SectionHeading

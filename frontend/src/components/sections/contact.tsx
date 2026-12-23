@@ -1,20 +1,40 @@
-import { useState } from 'react';
-import { HiOutlineArrowTopRightOnSquare, HiOutlineEnvelope } from 'react-icons/hi2';
+import { useEffect, useRef, useState } from 'react';
+import { HiOutlineArrowTopRightOnSquare, HiOutlineCheck, HiOutlineEnvelope } from 'react-icons/hi2';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { PERSONAL_INFO, SOCIAL_LINKS } from '@/constants/portfolio-data';
+import { PERSONAL_INFO, PROFILE_SOCIAL_LINKS, SECTION_IDS } from '@/constants/portfolio-data';
+import { cn } from '@/lib/utils/cn';
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
+  const copyTimeoutRef = useRef<number | null>(null);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current !== null) {
+        window.clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      if (copyTimeoutRef.current !== null) {
+        window.clearTimeout(copyTimeoutRef.current);
+      }
+      copyTimeoutRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimeoutRef.current = null;
+      }, 2500);
+    } catch (error) {
+      console.error("Failed to copy email address:", error);
+    }
   };
 
   return (
     <section
-      id="contacts"
+      id={SECTION_IDS.contact}
       className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
       <SectionHeading
@@ -49,9 +69,24 @@ export function Contact() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60 transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+              className="inline-grid place-items-center px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60 transition-all duration-200 cursor-pointer select-none active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
             >
-              {copied ? "Copied to Clipboard! ✓" : "Copy Email Address"}
+              <span
+                className={cn(
+                  "col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5",
+                  !copied && "invisible",
+                )}
+                aria-hidden={!copied}
+              >
+                <span>Copied to Clipboard!</span>
+                <HiOutlineCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </span>
+              <span
+                className={cn("col-start-1 row-start-1", copied && "invisible")}
+                aria-hidden={copied}
+              >
+                Copy Email Address
+              </span>
             </button>
           </div>
         </div>
@@ -63,7 +98,7 @@ export function Contact() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
-            {SOCIAL_LINKS.filter((s) => s.icon !== "email").map((item) => (
+            {PROFILE_SOCIAL_LINKS.map((item) => (
               <a
                 key={item.name}
                 href={item.url}

@@ -76,14 +76,40 @@ export interface SocialLink {
   icon: "github" | "linkedin" | "leetcode" | "email";
 }
 
+export const SECTION_IDS = {
+  hero: "hero",
+  about: "about",
+  projects: "projects",
+  skills: "skills",
+  certificates: "certificates",
+  contact: "contacts",
+} as const;
+
+export type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS];
+
+export interface NavItem {
+  label: string;
+  href: `#${SectionId}`;
+}
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  { label: "About", href: `#${SECTION_IDS.about}` },
+  { label: "Projects", href: `#${SECTION_IDS.projects}` },
+  { label: "Skills", href: `#${SECTION_IDS.skills}` },
+  { label: "Certificates", href: `#${SECTION_IDS.certificates}` },
+  { label: "Contact", href: `#${SECTION_IDS.contact}` },
+];
+
 export const PERSONAL_INFO = {
   name: "Dominic Esguerra",
+  firstName: "Dominic",
   role: "Junior Software Developer",
   location: "Cavite, Philippines",
   tagline: "Building clean, responsive websites and web apps.",
   bio: "I graduated Cum Laude with a BS in Information Technology from Cavite State University - CCAT. I enjoy frontend development and building clean, responsive websites that feel good to use.",
   email: "dominic.arenal.esguerra@gmail.com",
-  cvUrl: "/assets/pdf/Dominic-Esguerra-CV.pdf",
+  resumeUrl: "/assets/pdf/Dominic-Esguerra-Resume.pdf",
+  resumeFileName: "Dominic-Esguerra-Resume.pdf",
   avatarUrl: "/assets/images/avatar.webp",
   availableForWork: true,
 } as const;
@@ -252,26 +278,30 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: "GitHub",
-    label: "Visit Dominic's GitHub profile",
+    label: `Visit ${PERSONAL_INFO.firstName}'s GitHub profile`,
     url: "https://github.com/dominic-myb",
     icon: "github",
   },
   {
     name: "LinkedIn",
-    label: "Connect with Dominic on LinkedIn",
+    label: `Connect with ${PERSONAL_INFO.firstName} on LinkedIn`,
     url: "https://www.linkedin.com/in/dominic-esguerra/",
     icon: "linkedin",
   },
   {
     name: "LeetCode",
-    label: "View Dominic's LeetCode solutions",
+    label: `View ${PERSONAL_INFO.firstName}'s LeetCode solutions`,
     url: "https://leetcode.com/desguerra246/",
     icon: "leetcode",
   },
   {
     name: "Email",
-    label: "Send Dominic an email",
-    url: "mailto:dominic.arenal.esguerra@gmail.com",
+    label: `Send ${PERSONAL_INFO.firstName} an email`,
+    url: `mailto:${PERSONAL_INFO.email}`,
     icon: "email",
   },
 ];
+
+export const PROFILE_SOCIAL_LINKS: SocialLink[] = SOCIAL_LINKS.filter(
+  (link) => link.icon !== "email",
+);

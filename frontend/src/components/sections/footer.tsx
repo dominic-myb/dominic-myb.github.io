@@ -1,5 +1,5 @@
 import { HiOutlineArrowUp } from 'react-icons/hi2';
-import { PERSONAL_INFO } from '@/constants/portfolio-data';
+import { NAV_ITEMS, PERSONAL_INFO } from '@/constants/portfolio-data';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -27,36 +27,15 @@ function Footer() {
           aria-label="Footer Navigation"
           className="flex flex-wrap justify-center gap-6 text-sm text-zinc-600 dark:text-zinc-400"
         >
-          <a
-            href="#about"
-            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
-          >
-            About
-          </a>
-          <a
-            href="#projects"
-            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
-          >
-            Projects
-          </a>
-          <a
-            href="#skills"
-            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
-          >
-            Skills
-          </a>
-          <a
-            href="#certificates"
-            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
-          >
-            Certificates
-          </a>
-          <a
-            href="#contacts"
-            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
-          >
-            Contact
-          </a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         {/* Back to top button */}

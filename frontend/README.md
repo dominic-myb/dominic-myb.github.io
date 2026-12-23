@@ -12,7 +12,7 @@ This is the frontend for my personal portfolio, live at [dominic-myb.github.io](
 
 ## Sections & Features
 
-- **Hero & About:** quick intro, downloadable CV, and my education/experience timeline
+- **Hero & About:** quick intro, downloadable resume, and my education/experience timeline
 - **Projects:** project cards with hover video previews (WebM/MP4) and links to GitHub
 - **Skills & Certifications:** grouped tech stack plus links to my freeCodeCamp and Codingame certificates
 - **Contact:** direct email button, copy-to-clipboard email, and social links
@@ -22,7 +22,7 @@ This is the frontend for my personal portfolio, live at [dominic-myb.github.io](
 
 ```text
 frontend/
-├── public/assets/       # icons, avatar, CV PDF, project thumbnails & videos
+├── public/assets/       # icons, avatar, resume PDF, project thumbnails & videos
 └── src/
     ├── components/
     │   ├── sections/    # page sections (header, hero, about, projects, skills, etc.)

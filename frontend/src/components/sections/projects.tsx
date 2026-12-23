@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { SiGithub } from 'react-icons/si';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { PROJECTS, type Project } from '@/constants/portfolio-data';
+import { PROJECTS, SECTION_IDS, type Project } from '@/constants/portfolio-data';
 
 function ProjectCard({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -108,7 +108,7 @@ function ProjectCard({ project }: { project: Project }) {
 function Projects() {
   return (
     <section
-      id="projects"
+      id={SECTION_IDS.projects}
       className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
       <SectionHeading

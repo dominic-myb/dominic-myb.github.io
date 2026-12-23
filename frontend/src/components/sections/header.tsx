@@ -1,14 +1,7 @@
 import { useState, useEffect } from 'react';
 import { HiOutlineBars3, HiOutlineXMark } from 'react-icons/hi2';
+import { NAV_ITEMS, PERSONAL_INFO, SECTION_IDS } from '@/constants/portfolio-data';
 import { cn } from '@/lib/utils/cn';
-
-const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "Contact", href: "#contacts" },
-];
 
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -46,12 +39,12 @@ function Header() {
         )}
       >
         <a
-          href="#hero"
-          onClick={(e) => handleNavClick(e, "#hero")}
+          href={`#${SECTION_IDS.hero}`}
+          onClick={(e) => handleNavClick(e, `#${SECTION_IDS.hero}`)}
           className="inline-flex items-center group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933] rounded-full p-1"
         >
           <span className="font-bold tracking-tight text-base sm:text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-zinc-600 dark:group-hover:text-white transition-colors duration-200">
-            Dominic Esguerra
+            {PERSONAL_INFO.name}
             <span className="inline-block leading-none text-[#D64933] origin-[0%_82%] motion-safe:transition-transform duration-200 motion-safe:group-hover:scale-150">
               .
             </span>
@@ -76,8 +69,8 @@ function Header() {
         {/* Action Button & Mobile Toggle */}
         <div className="flex items-center space-x-2 sm:space-x-3">
           <a
-            href="#contacts"
-            onClick={(e) => handleNavClick(e, "#contacts")}
+            href={`#${SECTION_IDS.contact}`}
+            onClick={(e) => handleNavClick(e, `#${SECTION_IDS.contact}`)}
             className="bg-[#D64933] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-200 active:scale-95 shadow-md shadow-red-900/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
           >
             Let's Talk
