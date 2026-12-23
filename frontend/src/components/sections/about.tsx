@@ -1,0 +1,126 @@
+import { HiOutlineArrowTopRightOnSquare } from 'react-icons/hi2';
+import { SectionHeading } from '@/components/ui/section-heading';
+import { PERSONAL_INFO, TIMELINE, SOCIAL_LINKS } from '@/constants/portfolio-data';
+
+export function About() {
+  return (
+    <section
+      id="about"
+      className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
+    >
+      <SectionHeading
+        tag="About & Experience"
+        title="Background & Education"
+        description="A brief overview of my educational journey, hands-on academic training, and software development foundations."
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Profile Card */}
+        <div className="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-5">
+            <div className="relative">
+              <img
+                src={PERSONAL_INFO.avatarUrl}
+                alt={`Portrait of ${PERSONAL_INFO.name}`}
+                className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover ring-2 ring-[#D64933]/20 shadow-md"
+                loading="eager"
+              />
+              <span
+                className="absolute -bottom-2 -right-2 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-white dark:border-zinc-900"
+                title="Active Developer"
+              >
+                IT Grad
+              </span>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center justify-center sm:justify-start gap-1.5">
+                <span>Hi, I'm Dominic</span>
+                <span className="relative -top-1 inline-block shrink-0 leading-none origin-[70%_70%] motion-safe:animate-wave">
+                  👋
+                </span>
+              </h3>
+              <p className="text-sm font-medium text-[#D64933] mt-1">
+                {PERSONAL_INFO.role} &bull; {PERSONAL_INFO.location}
+              </p>
+            </div>
+
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              {PERSONAL_INFO.bio}
+            </p>
+
+            {/* Quick Links & Actions */}
+            <div className="pt-2 w-full flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                {SOCIAL_LINKS.filter((s) => s.icon !== "email").map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+                    aria-label={link.label}
+                  >
+                    <span className="tracking-wide">{link.name}</span>
+                    <HiOutlineArrowTopRightOnSquare
+                      className="w-3 h-3 opacity-60"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ))}
+              </div>
+
+              <a
+                href={PERSONAL_INFO.cvUrl}
+                download="Dominic-Esguerra-CV.pdf"
+                className="w-full text-center py-2 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 transition-colors active:scale-98 shadow-sm"
+              >
+                Download Full Curriculum Vitae (PDF)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Timeline */}
+        <div className="lg:col-span-7 space-y-4">
+          <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-6 flex items-center gap-2">
+            <span>Academic & Professional Path</span>
+          </h3>
+
+          <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-zinc-200 dark:before:bg-zinc-800">
+            {TIMELINE.map((item) => (
+              <div
+                key={item.id}
+                className="relative group bg-white/60 dark:bg-zinc-900/40 backdrop-blur-sm rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all"
+              >
+                {/* Timeline node */}
+                <div className="absolute -left-5.5 top-6 w-3 h-3 rounded-full bg-white dark:bg-zinc-900 border-2 border-[#D64933] group-hover:scale-125 transition-transform" />
+
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span className="text-xs font-mono font-medium text-zinc-500 dark:text-zinc-400">
+                    {item.period}
+                  </span>
+                  {item.tag && (
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#D64933]/10 text-[#D64933] border border-[#D64933]/20">
+                      {item.tag}
+                    </span>
+                  )}
+                </div>
+
+                <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  {item.title}
+                </h4>
+                <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
+                  {item.institution}
+                </p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

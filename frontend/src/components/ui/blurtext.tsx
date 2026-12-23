@@ -1,6 +1,6 @@
-import { motion, type Transition, type Easing } from "motion/react";
-import { useEffect, useRef, useState, useMemo } from "react";
-import { cn } from "@/utils/cn";
+import { motion, type Transition, type Easing } from 'motion/react';
+import { useEffect, useRef, useState, useMemo } from 'react';
+import { cn } from '@/lib/utils/cn';
 
 type BlurTextProps = {
   text?: string;

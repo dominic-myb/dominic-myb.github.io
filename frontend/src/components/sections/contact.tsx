@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { HiOutlineArrowTopRightOnSquare, HiOutlineEnvelope } from 'react-icons/hi2';
+import { SectionHeading } from '@/components/ui/section-heading';
+import { PERSONAL_INFO, SOCIAL_LINKS } from '@/constants/portfolio-data';
+
+export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(PERSONAL_INFO.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  return (
+    <section
+      id="contacts"
+      className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
+    >
+      <SectionHeading
+        tag="Get in Touch"
+        title="Let's Connect"
+        description="I am currently open to entry-level / junior software developer roles and collaborative opportunities."
+        align="center"
+      />
+
+      <div className="max-w-2xl mx-auto flex flex-col items-center gap-8">
+        {/* Email Direct Card */}
+        <div className="w-full bg-white/80 dark:bg-zinc-900/70 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-8 text-center shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#D64933]/10 text-[#D64933] flex items-center justify-center mx-auto mb-4">
+            <HiOutlineEnvelope className="w-6 h-6" aria-hidden="true" />
+          </div>
+
+          <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+            Send an Email
+          </h3>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-5 font-mono break-all">
+            {PERSONAL_INFO.email}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`mailto:${PERSONAL_INFO.email}`}
+              className="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#D64933] hover:bg-red-700 text-white transition-all duration-200 active:scale-95 shadow-md shadow-red-900/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+            >
+              Compose Message
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60 transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+            >
+              {copied ? "Copied to Clipboard! ✓" : "Copy Email Address"}
+            </button>
+          </div>
+        </div>
+
+        {/* Social Platforms */}
+        <div className="w-full flex flex-col items-center">
+          <p className="text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-mono mb-4">
+            Or find me on
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-3">
+            {SOCIAL_LINKS.filter((s) => s.icon !== "email").map((item) => (
+              <a
+                key={item.name}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-all focus-visible:outline-2 focus-visible:outline-[#D64933]"
+                aria-label={item.label}
+              >
+                <span>{item.name}</span>
+                <HiOutlineArrowTopRightOnSquare
+                  className="w-3.5 h-3.5 opacity-60"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
