@@ -25,13 +25,13 @@ function Footer() {
         {/* Footer Navigation */}
         <nav
           aria-label="Footer Navigation"
-          className="flex flex-wrap justify-center gap-6 text-sm text-zinc-600 dark:text-zinc-400"
+          className="hidden sm:flex flex-wrap justify-center gap-6 max-md:gap-x-2 max-md:gap-y-1 pointer-coarse:gap-x-2 pointer-coarse:gap-y-1 text-sm text-zinc-600 dark:text-zinc-400"
         >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+              className="inline-flex items-center justify-center rounded-lg max-md:min-h-11 max-md:min-w-11 max-md:px-3 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:px-3 touch-manipulation hover:text-zinc-950 dark:hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
             >
               {item.label}
             </a>
@@ -42,7 +42,7 @@ function Footer() {
         <button
           type="button"
           onClick={scrollToTop}
-          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors py-1 px-3 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800"
+          className="inline-flex items-center justify-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors py-1 px-3 max-md:min-h-11 max-md:px-4 pointer-coarse:min-h-11 pointer-coarse:px-4 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
           aria-label="Scroll to top of page"
         >
           <HiOutlineArrowUp className="w-3.5 h-3.5" aria-hidden="true" />

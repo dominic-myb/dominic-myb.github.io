@@ -1,8 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
+import type { IconType } from 'react-icons';
+import { FaLinkedinIn } from 'react-icons/fa6';
 import { HiOutlineArrowTopRightOnSquare, HiOutlineCheck, HiOutlineEnvelope } from 'react-icons/hi2';
+import { SiGithub, SiLeetcode } from 'react-icons/si';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { PERSONAL_INFO, PROFILE_SOCIAL_LINKS, SECTION_IDS } from '@/constants/portfolio-data';
+import {
+  PERSONAL_INFO,
+  PROFILE_SOCIAL_LINKS,
+  SECTION_IDS,
+  type SocialLink,
+} from '@/constants/portfolio-data';
 import { cn } from '@/lib/utils/cn';
+
+const SOCIAL_ICONS: Record<SocialLink['icon'], IconType> = {
+  github: SiGithub,
+  linkedin: FaLinkedinIn,
+  leetcode: SiLeetcode,
+  email: HiOutlineEnvelope,
+};
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -61,7 +76,7 @@ export function Contact() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#D64933] hover:bg-red-700 text-white transition-all duration-200 active:scale-95 shadow-md shadow-red-900/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+              className="inline-flex items-center justify-center max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#D64933] hover:bg-red-700 text-white transition-all duration-200 active:scale-95 shadow-md shadow-red-900/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
             >
               Compose Message
             </a>
@@ -69,7 +84,7 @@ export function Contact() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-grid place-items-center px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60 transition-all duration-200 cursor-pointer select-none active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+              className="inline-grid place-items-center max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60 transition-all duration-200 cursor-pointer select-none active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
             >
               <span
                 className={cn(
@@ -98,22 +113,27 @@ export function Contact() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
-            {PROFILE_SOCIAL_LINKS.map((item) => (
-              <a
-                key={item.name}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-all focus-visible:outline-2 focus-visible:outline-[#D64933]"
-                aria-label={item.label}
-              >
-                <span>{item.name}</span>
-                <HiOutlineArrowTopRightOnSquare
-                  className="w-3.5 h-3.5 opacity-60"
-                  aria-hidden="true"
-                />
-              </a>
-            ))}
+            {PROFILE_SOCIAL_LINKS.map((item) => {
+              const Icon = SOCIAL_ICONS[item.icon];
+              return (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 max-sm:size-12 sm:px-4 sm:py-2.5 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+                  aria-label={item.label}
+                  title={item.name}
+                >
+                  <Icon className="w-5 h-5 sm:hidden" aria-hidden="true" />
+                  <span className="hidden sm:inline">{item.name}</span>
+                  <HiOutlineArrowTopRightOnSquare
+                    className="hidden sm:block w-3.5 h-3.5 opacity-60"
+                    aria-hidden="true"
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

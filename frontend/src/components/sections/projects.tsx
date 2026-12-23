@@ -70,7 +70,7 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-[#D64933]"
+              className="inline-flex items-center justify-center shrink-0 p-1.5 max-md:min-w-11 max-md:min-h-11 max-md:-m-1.5 pointer-coarse:min-w-11 pointer-coarse:min-h-11 pointer-coarse:-m-1.5 touch-manipulation rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
               aria-label={`View ${project.title} on GitHub`}
             >
               <SiGithub className="w-5 h-5" aria-hidden="true" />

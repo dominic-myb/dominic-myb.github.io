@@ -57,14 +57,14 @@ export function About() {
 
             {/* Quick Links & Actions */}
             <div className="pt-2 w-full flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
                 {PROFILE_SOCIAL_LINKS.map((link) => (
                   <a
                     key={link.name}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
                     aria-label={link.label}
                   >
                     <span className="tracking-wide">{link.name}</span>
@@ -79,7 +79,7 @@ export function About() {
               <a
                 href={PERSONAL_INFO.resumeUrl}
                 download={PERSONAL_INFO.resumeFileName}
-                className="w-full text-center py-2 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 transition-colors active:scale-98 shadow-sm"
+                className="inline-flex items-center justify-center w-full text-center py-2 px-4 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-xl text-xs font-semibold uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 transition-colors active:scale-98 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
               >
                 Download Resumé (PDF)
               </a>

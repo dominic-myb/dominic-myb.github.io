@@ -187,7 +187,7 @@ function Header() {
       <nav
         aria-label="Main Navigation"
         className={cn(
-          'flex h-14 sm:h-16 w-full max-w-5xl items-center justify-between rounded-full px-4 sm:px-6 transition-all duration-300',
+          'flex h-14 sm:h-16 w-full max-w-5xl items-center justify-between rounded-full pl-4 pr-2 sm:px-6 transition-all duration-300',
           'bg-white/80 backdrop-blur-md border border-black/10 shadow-lg shadow-black/5',
           'dark:bg-zinc-900/70 dark:backdrop-blur-md dark:border-white/10 dark:shadow-2xl dark:shadow-black/40',
           scrolled && 'shadow-xl border-black/15 dark:border-white/15',
@@ -196,7 +196,7 @@ function Header() {
         <a
           href={`#${SECTION_IDS.hero}`}
           onClick={(e) => handleNavClick(e, SECTION_IDS.hero)}
-          className="inline-flex items-center group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933] rounded-full p-1"
+          className="inline-flex items-center min-h-11 touch-manipulation group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933] rounded-full px-1"
         >
           <span className="font-bold tracking-tight text-base sm:text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-zinc-600 dark:group-hover:text-white transition-colors duration-200">
             {PERSONAL_INFO.name}
@@ -234,7 +234,7 @@ function Header() {
             )}
           </AnimatePresence>
 
-          <ul className="flex items-center gap-0.5 lg:gap-1 text-sm font-medium">
+          <ul className="flex items-center gap-0.5 lg:gap-1 pointer-coarse:gap-1.5 text-sm font-medium">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -245,7 +245,7 @@ function Header() {
                     onClick={(e) => handleNavClick(e, item.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={cn(
-                      'relative z-10 inline-flex items-center rounded-full px-2.5 lg:px-3.5 py-1.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]',
+                      'relative z-10 inline-flex items-center rounded-full px-2.5 lg:px-3.5 py-1.5 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center touch-manipulation transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]',
                       isActive
                         ? 'text-zinc-950 dark:text-white'
                         : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white',
@@ -259,11 +259,11 @@ function Header() {
           </ul>
         </div>
 
-        <div className="flex items-center space-x-2 sm:space-x-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
             href={`#${SECTION_IDS.contact}`}
             onClick={(e) => handleNavClick(e, SECTION_IDS.contact)}
-            className="bg-[#D64933] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-200 active:scale-95 shadow-md shadow-red-900/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+            className="relative inline-flex items-center justify-center whitespace-nowrap touch-manipulation max-md:after:content-[''] max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:inset-x-0 bg-[#D64933] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-200 active:scale-95 shadow-md shadow-red-900/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
           >
             Let's Talk
           </a>
@@ -273,7 +273,7 @@ function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="md:hidden p-2 rounded-full text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-[#D64933]"
+            className="md:hidden inline-flex items-center justify-center min-w-11 min-h-11 rounded-full text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:bg-zinc-200/80 dark:active:bg-zinc-700/80 touch-manipulation transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
           >
             {mobileMenuOpen ? (
               <HiOutlineXMark className="w-5 h-5" aria-hidden="true" />
@@ -285,8 +285,8 @@ function Header() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-18 sm:top-20 left-4 right-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 transition-all">
-          <ul className="flex flex-col space-y-3">
+        <div className="md:hidden absolute top-18 sm:top-20 left-4 right-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl p-3 sm:p-4 max-h-[calc(100dvh-6rem)] overflow-y-auto transition-all">
+          <ul className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -296,10 +296,10 @@ function Header() {
                     onClick={(e) => handleNavClick(e, item.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={cn(
-                      'block py-2 px-3 text-sm font-medium rounded-lg transition-colors',
+                      'flex items-center min-h-12 px-4 py-3 text-base font-medium rounded-xl transition-colors touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]',
                       isActive
                         ? 'bg-zinc-900/10 dark:bg-white/12 text-zinc-950 dark:text-white'
-                        : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800',
+                        : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:bg-zinc-200/70 dark:active:bg-zinc-700/70',
                     )}
                   >
                     {item.label}

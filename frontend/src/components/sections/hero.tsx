@@ -60,7 +60,7 @@ function Hero() {
           <a
             href={PERSONAL_INFO.resumeUrl}
             download={PERSONAL_INFO.resumeFileName}
-            className="inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 cursor-pointer active:scale-95 bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 px-5 py-2.5 text-sm rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+            className="inline-flex items-center justify-center gap-2 font-medium max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation transition-all duration-200 cursor-pointer active:scale-95 bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 px-5 py-2.5 text-sm rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
             aria-label={`Download ${PERSONAL_INFO.firstName}'s Resumé (PDF)`}
           >
             <HiOutlineArrowDownTray className="w-4 h-4" aria-hidden="true" />

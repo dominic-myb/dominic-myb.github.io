@@ -50,7 +50,7 @@ function Certificate() {
                   href={cert.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-[#D64933] dark:hover:text-[#D64933] transition-colors focus-visible:outline-2 focus-visible:outline-[#D64933] rounded py-1"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-[#D64933] dark:hover:text-[#D64933] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933] rounded-lg py-1 max-md:min-h-11 max-md:-my-2 max-md:px-2 max-md:-mx-2 pointer-coarse:min-h-11 pointer-coarse:-my-2 pointer-coarse:px-2 pointer-coarse:-mx-2 touch-manipulation"
                   aria-label={`View ${cert.title} certificate on ${cert.platform}`}
                 >
                   <span>View Verified Certificate</span>

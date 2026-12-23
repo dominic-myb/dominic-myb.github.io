@@ -11,29 +11,29 @@
   --color-neutral-dark: hsla(0, 0%, 2%, 1); /* Black */
   --color-neutral-light: hsla(71, 13%, 83%, 1); /* Dust Grey */
 
-  --animate-wave: wave 2.5s ease-in-out infinite;
+  --animate-wave: wave 7s ease-in-out infinite;
   --animate-border-spin: border-spin 7s linear infinite;
 
   @keyframes wave {
     0% {
       transform: rotate(0deg);
     }
-    10% {
+    3.5% {
       transform: rotate(14deg);
     }
-    20% {
+    7% {
       transform: rotate(-8deg);
     }
-    30% {
+    10.5% {
       transform: rotate(14deg);
     }
-    40% {
+    14% {
       transform: rotate(-4deg);
     }
-    50% {
+    17.5% {
       transform: rotate(10deg);
     }
-    60%,
+    21%,
     100% {
       transform: rotate(0deg);
     }
