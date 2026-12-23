@@ -18,7 +18,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-10 sm:mb-12",
+        "mb-8 sm:mb-12",
         align === "center" ? "text-center mx-auto max-w-2xl" : "max-w-2xl",
         className,
       )}
@@ -28,7 +28,7 @@ export function SectionHeading({
           {`// ${tag}`}
         </span>
       )}
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+      <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
         {title}
       </h2>
       {description && (

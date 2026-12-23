@@ -9,11 +9,11 @@ function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-950/50 py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="w-full border-t border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-950/50 py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
         {/* Name / Brand */}
         <div className="text-center">
-          <h3 className="font-bold tracking-tighter text-3xl sm:text-4xl text-zinc-900 dark:text-zinc-50">
+          <h3 className="font-bold tracking-tighter text-2xl sm:text-4xl text-zinc-900 dark:text-zinc-50">
             {PERSONAL_INFO.name}
             <span className="text-[#D64933]">.</span>
           </h3>

@@ -11,7 +11,13 @@ const HERO_INTRO_TEXT = 'Hello World! I am';
 const HERO_INTRO_WORDS = HERO_INTRO_TEXT.split(' ');
 
 const HERO_SURFACE_CLASSES =
-  'flex flex-col justify-center items-center text-center px-4 pt-20 pb-12 bg-zinc-50 dark:bg-zinc-950 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] bg-size-[16px_16px]';
+  'flex flex-col justify-center items-center text-center px-4 pt-24 sm:pt-28 pb-12 sm:pb-24 bg-zinc-50 dark:bg-zinc-950 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] bg-size-[16px_16px]';
+
+const HERO_INTRO_CLASSES =
+  'text-lg sm:text-2xl italic tracking-wider text-zinc-600 dark:text-zinc-400 justify-center';
+
+const HERO_HEADING_CLASSES =
+  'text-4xl min-[400px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50';
 
 const RESUME_LINK_CLASSES =
   'inline-flex items-center justify-center gap-2 font-medium max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation transition-all duration-200 cursor-pointer active:scale-95 bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 px-5 py-2.5 text-sm rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]';
@@ -39,7 +45,7 @@ function HeroContent({
         )}
 
         {isMirrored ? (
-          <p className="blur-text text-xl sm:text-2xl italic tracking-wider text-zinc-600 dark:text-zinc-400 justify-center flex flex-wrap">
+          <p className={cn('blur-text flex flex-wrap', HERO_INTRO_CLASSES)}>
             {HERO_INTRO_WORDS.map((word, index) => (
               <span key={word} className="inline-block">
                 {word}
@@ -50,23 +56,23 @@ function HeroContent({
         ) : (
           <BlurText
             text={HERO_INTRO_TEXT}
-            className="text-xl sm:text-2xl italic tracking-wider text-zinc-600 dark:text-zinc-400 justify-center"
+            className={HERO_INTRO_CLASSES}
             delay={250}
           />
         )}
 
         {isMirrored ? (
-          <p className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <p className={HERO_HEADING_CLASSES}>
             {PERSONAL_INFO.name}
           </p>
         ) : (
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className={HERO_HEADING_CLASSES}>
             {PERSONAL_INFO.name}
           </h1>
         )}
 
         <div className="space-y-2 max-w-xl">
-          <p className="text-xl sm:text-2xl font-medium text-zinc-800 dark:text-zinc-200">
+          <p className="text-lg sm:text-2xl font-medium text-zinc-800 dark:text-zinc-200">
             {PERSONAL_INFO.role}
           </p>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
@@ -131,7 +137,7 @@ function Hero(): React.JSX.Element {
       ref={sectionRef}
       id={SECTION_IDS.hero}
       className={cn(
-        'scroll-mt-20 sm:scroll-mt-24 relative min-h-screen w-full overflow-hidden',
+        'scroll-mt-20 sm:scroll-mt-24 relative min-h-svh w-full overflow-hidden',
         HERO_SURFACE_CLASSES,
         isFinePointer && 'hero-custom-cursor',
       )}

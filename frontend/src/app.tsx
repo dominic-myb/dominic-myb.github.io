@@ -9,7 +9,7 @@ import { Footer } from '@/components/sections/footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 selection:bg-[#D64933]/20 selection:text-[#D64933]">
+    <div className="min-h-dvh overflow-x-clip bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 selection:bg-[#D64933]/20 selection:text-[#D64933]">
       <Header />
       <main id="main-content">
         <Hero />

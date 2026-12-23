@@ -6,21 +6,22 @@ function Certificate() {
   return (
     <section
       id={SECTION_IDS.certificates}
-      className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
+      className="scroll-mt-20 sm:scroll-mt-24 w-full bg-zinc-100/70 dark:bg-zinc-900/35 border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
+      <div className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         tag="Credentials"
         title="Certifications"
         description="Verified certifications in responsive web design standards, modern layout techniques, and JavaScript problem-solving."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         {CERTIFICATES.map((cert) => {
           const PlatformIcon = cert.platformIcon;
           return (
             <div
               key={cert.id}
-              className="flex flex-col justify-between bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-7 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-200"
+              className="flex flex-col justify-between bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 sm:p-7 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-200"
             >
               <div>
                 <div className="flex items-center gap-3.5 mb-4">
@@ -30,8 +31,8 @@ function Certificate() {
                       aria-hidden="true"
                     />
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  <div className="min-w-0">
+                    <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
                       {cert.title}
                     </h3>
                     <p className="text-xs font-medium text-[#D64933]">
@@ -63,6 +64,7 @@ function Certificate() {
             </div>
           );
         })}
+      </div>
       </div>
     </section>
   );

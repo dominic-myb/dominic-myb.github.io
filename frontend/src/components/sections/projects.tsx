@@ -1,30 +1,82 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SiGithub } from 'react-icons/si';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { PROJECTS, SECTION_IDS, type Project } from '@/constants/portfolio-data';
+import { useFinePointer } from '@/hooks/use-fine-pointer';
+import { cn } from '@/lib/utils/cn';
 
 function ProjectCard({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const isFinePointer = useFinePointer();
+  const [isTouchPlaying, setIsTouchPlaying] = useState(false);
+
+  const isPlaying = !isFinePointer && isTouchPlaying;
+
+  useEffect(() => {
+    if (isFinePointer && videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+    }
+  }, [isFinePointer]);
 
   const handleMouseEnter = () => {
-    if (videoRef.current) {
-      videoRef.current.currentTime = 0;
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.catch((err: Error) => {
-          if (err.name !== "AbortError") {
-            // Ignore video abort when rapidly hovering
-          }
-        });
-      }
+    if (!isFinePointer || !videoRef.current) {
+      return;
+    }
+    videoRef.current.currentTime = 0;
+    const playPromise = videoRef.current.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+        console.error('Failed to play project preview:', err);
+      });
     }
   };
 
   const handleMouseLeave = () => {
+    if (!isFinePointer) {
+      return;
+    }
     if (videoRef.current && !videoRef.current.paused) {
       videoRef.current.pause();
     }
   };
+
+  const handleTouchToggle = () => {
+    if (!videoRef.current) {
+      return;
+    }
+    if (!videoRef.current.paused) {
+      videoRef.current.pause();
+      setIsTouchPlaying(false);
+      return;
+    }
+    videoRef.current.currentTime = 0;
+    const playPromise = videoRef.current.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setIsTouchPlaying(true);
+        })
+        .catch((err: unknown) => {
+          setIsTouchPlaying(false);
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return;
+          }
+          console.error('Failed to play project preview:', err);
+        });
+    } else {
+      setIsTouchPlaying(true);
+    }
+  };
+
+  let videoVisibilityClass = 'opacity-0';
+  if (isFinePointer) {
+    videoVisibilityClass = 'opacity-0 group-hover:opacity-100';
+  } else if (isPlaying) {
+    videoVisibilityClass = 'opacity-100';
+  }
 
   return (
     <article
@@ -37,7 +89,10 @@ function ProjectCard({ project }: { project: Project }) {
         <img
           src={project.thumbnail}
           alt={`Preview of project ${project.title}`}
-          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+          className={cn(
+            'absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out',
+            isFinePointer && 'group-hover:scale-105',
+          )}
           loading="lazy"
         />
         <video
@@ -46,22 +101,44 @@ function ProjectCard({ project }: { project: Project }) {
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          onPause={() => setIsTouchPlaying(false)}
+          className={cn(
+            'absolute inset-0 w-full h-full object-cover transition-opacity duration-300',
+            videoVisibilityClass,
+          )}
         >
           <source src={project.video.webm} type="video/webm" />
           <source src={project.video.mp4} type="video/mp4" />
         </video>
 
         {/* Video badge hint */}
-        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-[10px] font-medium tracking-wide text-white opacity-90 group-hover:opacity-0 transition-opacity pointer-events-none">
-          Hover to preview
-        </div>
+        {isFinePointer ? (
+          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-[10px] font-medium tracking-wide text-white opacity-90 group-hover:opacity-0 transition-opacity pointer-events-none">
+            Hover to preview
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={handleTouchToggle}
+            aria-pressed={isPlaying}
+            aria-label={
+              isPlaying
+                ? `Pause ${project.title} preview`
+                : `Play ${project.title} preview`
+            }
+            className="absolute inset-0 z-10 flex items-start justify-end p-3 touch-manipulation cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+          >
+            <span className="px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-[10px] font-medium tracking-wide text-white opacity-90">
+              {isPlaying ? 'Tap to pause' : 'Tap to preview'}
+            </span>
+          </button>
+        )}
       </div>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 p-6">
+      <div className="flex flex-col flex-1 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#D64933] transition-colors">
+          <h3 className="min-w-0 text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#D64933] transition-colors">
             {project.title}
           </h3>
 
@@ -109,8 +186,9 @@ function Projects() {
   return (
     <section
       id={SECTION_IDS.projects}
-      className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
+      className="scroll-mt-20 sm:scroll-mt-24 w-full bg-zinc-100/70 dark:bg-zinc-900/35 border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
+      <div className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         tag="Featured Work"
         title="Projects"
@@ -121,6 +199,7 @@ function Projects() {
         {PROJECTS.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
+      </div>
       </div>
     </section>
   );

@@ -40,8 +40,9 @@ export function Contact() {
   return (
     <section
       id={SECTION_IDS.contact}
-      className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
+      className="scroll-mt-20 sm:scroll-mt-24 w-full bg-zinc-50 dark:bg-zinc-950 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] bg-size-[16px_16px] border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
+      <div className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         tag="Get in Touch"
         title="Let's Connect"
@@ -51,7 +52,7 @@ export function Contact() {
 
       <div className="max-w-2xl mx-auto flex flex-col items-center gap-8">
         {/* Email Direct Card */}
-        <div className="w-full bg-white/80 dark:bg-zinc-900/70 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-8 text-center shadow-sm">
+        <div className="w-full bg-white/80 dark:bg-zinc-900/70 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 sm:p-8 text-center shadow-sm">
           <div className="w-12 h-12 rounded-2xl bg-[#D64933]/10 text-[#D64933] flex items-center justify-center mx-auto mb-4">
             <HiOutlineEnvelope className="w-6 h-6" aria-hidden="true" />
           </div>
@@ -59,11 +60,11 @@ export function Contact() {
           <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-1">
             Send an Email
           </h3>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-5 font-mono break-all">
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-5 font-mono break-all">
             {PERSONAL_INFO.email}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
               className="inline-flex items-center justify-center max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#D64933] hover:bg-red-700 text-white transition-all duration-200 active:scale-95 shadow-md shadow-red-900/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
@@ -119,12 +120,13 @@ export function Contact() {
                     className="w-4 h-4 shrink-0 opacity-75 group-hover:opacity-100 transition-opacity"
                     aria-hidden="true"
                   />
-                  <span className="hidden min-[360px]:inline">{item.name}</span>
+                  <span className="hidden min-[380px]:inline">{item.name}</span>
                 </a>
               );
             })}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

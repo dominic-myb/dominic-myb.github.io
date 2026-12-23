@@ -11,8 +11,9 @@ export function About() {
   return (
     <section
       id={SECTION_IDS.about}
-      className="scroll-mt-20 sm:scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-200/60 dark:border-zinc-800/60"
+      className="scroll-mt-20 sm:scroll-mt-24 w-full bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200/60 dark:border-zinc-800/60"
     >
+      <div className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         tag="About & Experience"
         title="Background & Education"
@@ -21,7 +22,7 @@ export function About() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Profile Card */}
-        <div className="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-8 shadow-sm">
+        <div className="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 sm:p-7 lg:p-6 xl:p-8 shadow-sm">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-5">
             <div className="relative">
               <div className="relative p-0.5 rounded-2xl overflow-hidden bg-[#D64933]/20 shadow-md">
@@ -71,7 +72,7 @@ export function About() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center justify-center gap-1.5 min-w-0 px-1.5 sm:px-3 py-2 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-xl text-xs font-medium whitespace-nowrap bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/60 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/80 dark:hover:bg-zinc-700/80 hover:border-zinc-300 dark:hover:border-zinc-600 transition-all active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
+                      className="group inline-flex items-center justify-center gap-1.5 min-w-0 px-2 sm:px-3 lg:px-2 xl:px-3 py-2 max-md:min-h-11 pointer-coarse:min-h-11 touch-manipulation rounded-xl text-xs font-medium whitespace-nowrap bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/60 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/80 dark:hover:bg-zinc-700/80 hover:border-zinc-300 dark:hover:border-zinc-600 transition-all active:scale-98 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64933]"
                       aria-label={link.label}
                       title={link.name}
                     >
@@ -79,7 +80,7 @@ export function About() {
                         className="w-3.5 h-3.5 shrink-0 opacity-75 group-hover:opacity-100 transition-opacity"
                         aria-hidden="true"
                       />
-                      <span className="hidden min-[360px]:inline">{link.name}</span>
+                      <span className="hidden min-[400px]:inline">{link.name}</span>
                     </a>
                   );
                 })}
@@ -106,7 +107,7 @@ export function About() {
             {TIMELINE.map((item) => (
               <div
                 key={item.id}
-                className="relative group bg-white/60 dark:bg-zinc-900/40 backdrop-blur-sm rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all"
+                className="relative group bg-white/60 dark:bg-zinc-900/40 backdrop-blur-sm rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 p-4 sm:p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all"
               >
                 {/* Timeline node */}
                 <div className="absolute -left-5.5 top-6 w-3 h-3 rounded-full bg-white dark:bg-zinc-900 border-2 border-[#D64933] group-hover:scale-125 transition-transform" />
@@ -135,6 +136,7 @@ export function About() {
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
